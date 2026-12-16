@@ -7,3 +7,23 @@ spring:
     hikari:
       maximum-pool-size: 3
       minimum-idle: 1
+
+security:
+  jwt:
+    issuer: lynas-slash-admin-server
+    audience: lynas-slash-admin-web
+    secret-base64: ${SECURITY_JWT_SECRET_BASE64}
+    access-token-ttl: PT15M
+    refresh-token-ttl: PT72H
+
+  cors:
+    allowed-origins:
+      - https://slash-admin-eta.vercel.app
+
+  refresh-cookie:
+    name: REFRESH_TOKEN
+    path: /
+    http-only: true
+    secure: true
+    same-site: None
+    max-age: PT72H
