@@ -6,6 +6,9 @@ WORKDIR /app
 
 COPY pom.xml .
 
+# 复制 Spotless 所需的格式化配置
+COPY config ./config
+
 RUN mvn dependency:go-offline -B
 
 COPY src ./src
